@@ -18,18 +18,18 @@ defaults:
     shell: bash
 
 jobs:
-  controle:
-    name: controle
+  check:
+    name: check
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Vérifier la signature et l'empreinte
+      - name: Check the key fingerprint and signature
         run: |
-          attendu=A782AC57321A862C2ED8F0FB34F15332E2A07A30
-          [ "$(gpg --show-keys --with-colons web/public/security.asc | awk -F: '/^fpr/{print $10; exit}')" = "$attendu" ]
+          expected=A782AC57321A862C2ED8F0FB34F15332E2A07A30
+          [ "$(gpg --show-keys --with-colons web/public/security.asc | awk -F: '/^fpr/{print $10; exit}')" = "$expected" ]
           gpg --import web/public/security.asc
           gpg --verify web/public/.well-known/security.txt
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -52,7 +52,7 @@ jobs:
   publication:
     name: publication
     if: github.event_name != 'pull_request'
-    needs: controle
+    needs: check
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
