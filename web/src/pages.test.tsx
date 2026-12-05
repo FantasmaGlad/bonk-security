@@ -1,8 +1,12 @@
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
-import { PAGES } from "./pages";
+import { readKey } from "./key";
+import { pages } from "./pages";
 
-it("donne les deux langues, la clé et les commandes", () => {
+const PAGES = pages(readKey(readFileSync("public/security.asc", "utf8")));
+
+it("gives both languages, the key and the commands", () => {
   const html = PAGES.map(({ page }) => renderToStaticMarkup(page));
   expect(PAGES.map(({ path }) => path)).toEqual(["index.html", "fr/index.html"]);
   for (const page of html) {
@@ -15,7 +19,7 @@ it("donne les deux langues, la clé et les commandes", () => {
   expect(html[1]).toContain('lang="fr"');
 });
 
-it("ne charge que le bouton copier, facultatif", () => {
+it("loads only the optional copy button", () => {
   for (const { page } of PAGES) {
     const scripts = renderToStaticMarkup(page).match(/<script[^>]*>/g) ?? [];
     expect(scripts).toEqual(['<script src="/copy.js" defer="">']);

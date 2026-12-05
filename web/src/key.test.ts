@@ -4,7 +4,7 @@ import { readKey } from "./key";
 
 const KEY = readKey(readFileSync("public/security.asc", "utf8"));
 
-it("lit la clé publiée comme gpg --show-keys", () => {
+it("reads the published key as gpg --show-keys does", () => {
   expect(KEY).toEqual({
     fingerprint: "A782 AC57 321A 862C 2ED8 F0FB 34F1 5332 E2A0 7A30",
     identity: "Bonk Security <security@bonk-os.app>",
@@ -13,7 +13,7 @@ it("lit la clé publiée comme gpg --show-keys", () => {
   });
 });
 
-it("security.txt nomme cette clé et expire avant elle", () => {
+it("security.txt names this key and expires before it", () => {
   const text = readFileSync("public/.well-known/security.txt", "utf8");
   const compact = KEY.fingerprint.replaceAll(" ", "").toLowerCase();
   expect(text).toContain(`openpgp4fpr:${compact}`);
@@ -21,6 +21,6 @@ it("security.txt nomme cette clé et expire avant elle", () => {
   expect(expires <= KEY.expires).toBe(true);
 });
 
-it("une clé sans date d'expiration est refusée", () => {
+it("refuses a key without an expiry date", () => {
   expect(() => readKey("-----BEGIN PGP PUBLIC KEY BLOCK-----\n\n=AAAA\n")).toThrow();
 });
