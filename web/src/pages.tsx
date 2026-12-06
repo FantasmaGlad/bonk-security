@@ -99,7 +99,7 @@ function Page({ text, keyFacts }: { text: Text; keyFacts: KeyFacts }) {
   return (
     <html lang={text.lang}>
       <Head text={text} />
-      <body>
+      <body data-copy={text.copy[0]} data-copied={text.copy[1]}>
         <main>
           <header>
             <h1>{text.title}</h1>
