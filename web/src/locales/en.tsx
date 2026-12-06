@@ -3,6 +3,7 @@ import type { Text } from "./text";
 
 export const EN: Text = {
   lang: "en",
+  copy: ["Copy", "Copied"],
   path: "/",
   title: "Bonk security",
   description:
