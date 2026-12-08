@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import type { KeyFacts } from "./key";
 import { MAIL, POLICY, SITE } from "./links";
 import { EN } from "./locales/en";
@@ -71,11 +72,14 @@ function HistorySection({ text }: { text: Text }) {
   return (
     <section>
       <h2>{text.history}</h2>
-      <ul>
+      <dl>
         {text.events.map(([date, event]) => (
-          <li key={date}>{`${date}${text.lang === "fr" ? " : " : ": "}${event}`}</li>
+          <Fragment key={date}>
+            <dt>{date}</dt>
+            <dd>{event}</dd>
+          </Fragment>
         ))}
-      </ul>
+      </dl>
     </section>
   );
 }

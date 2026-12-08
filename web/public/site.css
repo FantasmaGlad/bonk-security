@@ -41,7 +41,6 @@ pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 1.2em; row-gap: 0.15em; margin: 0.3em 0; }
 dt { font-weight: 600; }
 dd { margin: 0; }
-ul { margin: 0.3em 0; padding-left: 1.1em; }
 footer { margin-top: 1.4em; font-size: 0.85em; }
 footer p { margin: 0; }
 @media (min-width: 901px) {

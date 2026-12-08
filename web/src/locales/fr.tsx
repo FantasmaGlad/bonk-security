@@ -8,7 +8,7 @@ export const FR: Text = {
   title: "Sécurité de Bonk",
   description:
     "Signaler en privé une faille de Bonk : clé OpenPGP, empreinte et security.txt signé.",
-  lead: "Signalez en privé les failles de Bonk, de son site ou de ses dépôts de paquets signés. Chiffrez le rapport avec la clé ci-dessous.",
+  lead: "Signalez en privé les failles de Bonk, de ses sites ou de ses dépôts de paquets signés. Chiffrez le rapport avec la clé ci-dessous.",
   key: "Clé",
   labels: ["Identité", "Empreinte", "Algorithmes", "Expiration", "Fichiers"],
   report: "Signaler",
