@@ -8,7 +8,7 @@ export const EN: Text = {
   title: "Bonk security",
   description:
     "Report a Bonk vulnerability privately: OpenPGP key, fingerprint and signed security.txt.",
-  lead: "Report vulnerabilities in Bonk, its website or its signed package repositories privately. Encrypt the report with the key below.",
+  lead: "Report vulnerabilities in Bonk, its websites or its signed package repositories privately. Encrypt the report with the key below.",
   key: "Key",
   labels: ["Identity", "Fingerprint", "Algorithms", "Expires", "Files"],
   report: "Report",
