@@ -7,9 +7,7 @@ import { pages } from "./pages";
 
 const output = "dist";
 cpSync("public", output, { recursive: true });
-// Read at build time: the page shows what the published key says.
 const key = readKey(readFileSync("public/security.asc", "utf8"));
-// Static HTML: each page must work without JavaScript.
 const site = pages(key);
 for (const { path, page } of site) {
   const target = join(output, path);
