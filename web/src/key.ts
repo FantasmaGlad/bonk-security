@@ -21,7 +21,6 @@ function unarmor(armored: string): Uint8Array {
   return Uint8Array.from(Buffer.from(lines.slice(start, end).join(""), "base64"));
 }
 
-// RFC 9580, section 4.2: GnuPG writes the legacy header format, other tools the OpenPGP one.
 function header(bytes: Uint8Array, at: number): { tag: number; length: number; size: number } {
   const ctb = bytes[at] ?? 0;
   const view = new DataView(bytes.buffer, bytes.byteOffset);
@@ -72,7 +71,6 @@ function fingerprint(key: Uint8Array): string {
   return digest.match(/.{4}/g)?.join(" ") ?? digest;
 }
 
-// Key expiration time subpacket (type 9) of the self-signature: seconds after the key's creation.
 function lifetime(signature: Uint8Array): number | undefined {
   const view = new DataView(signature.buffer, signature.byteOffset);
   const hashed = view.getUint16(4);
