@@ -24,7 +24,7 @@ export const EN: Text = {
   policy: "Full policy:",
   history: "History",
   events: [
-    ["2026-11-01", "This site published."],
+    ["2026-11-01", "Site put into service."],
     ["2026-10-31", "Current key put into service."],
   ],
   other: { href: "/fr/", lang: "fr", label: "Français" },
