@@ -8,7 +8,7 @@ export const EN: Text = {
   title: "Bonk security",
   description:
     "Report a Bonk vulnerability privately: OpenPGP key, fingerprint and signed security.txt.",
-  lead: "Report vulnerabilities in Bonk, its websites or its signed package repositories privately. Encrypt the report with the key below.",
+  lead: "Report vulnerabilities in any Bonk repository or service privately. Encrypt the report with the key below.",
   key: "Key",
   labels: ["Identity", "Fingerprint", "Algorithms", "Expires", "Files"],
   report: "Report",
@@ -21,6 +21,19 @@ export const EN: Text = {
     </>,
   ],
   file: "report.txt",
+  scope: {
+    title: "Scope",
+    terms: [
+      [
+        "Covered",
+        "The latest release of Bonk, the signed catalog, the package repositories and install scripts, the websites, the Homebrew tap, the Gentoo overlay, the GitLab copies and the workflows.",
+      ],
+      [
+        "Goals",
+        "Acknowledgment within 7 days, first assessment within 30 days, disclosure with the fix within 90 days.",
+      ],
+    ],
+  },
   policy: "Full policy:",
   history: "History",
   events: [

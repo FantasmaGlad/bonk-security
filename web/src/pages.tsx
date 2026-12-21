@@ -63,8 +63,30 @@ function ReportSection({ text }: { text: Text }) {
         <code>{`gpg --armor --encrypt --recipient ${MAIL} ${text.file}`}</code>
       </pre>
       <p>{text.steps[2]}</p>
+    </section>
+  );
+}
+
+function Terms({ terms }: { terms: [string, string][] }) {
+  return (
+    <dl>
+      {terms.map(([term, definition]) => (
+        <Fragment key={term}>
+          <dt>{term}</dt>
+          <dd>{definition}</dd>
+        </Fragment>
+      ))}
+    </dl>
+  );
+}
+
+function ScopeSection({ text }: { text: Text }) {
+  return (
+    <section>
+      <h2>{text.scope.title}</h2>
+      <Terms terms={text.scope.terms} />
       <p>
-        {text.policy} <a href={POLICY}>SECURITY.md</a>.
+        {text.policy} <a href={POLICY}>docs.bonk-os.app</a>.
       </p>
     </section>
   );
@@ -74,14 +96,7 @@ function HistorySection({ text }: { text: Text }) {
   return (
     <section>
       <h2>{text.history}</h2>
-      <dl>
-        {text.events.map(([date, event]) => (
-          <Fragment key={date}>
-            <dt>{date}</dt>
-            <dd>{event}</dd>
-          </Fragment>
-        ))}
-      </dl>
+      <Terms terms={text.events} />
     </section>
   );
 }
@@ -90,8 +105,9 @@ function Footer({ text }: { text: Text }) {
   return (
     <footer>
       <p>
-        <a href="https://bonk-os.app">bonk-os.app</a> ·{" "}
-        <a href="https://packages.bonk-os.app">packages</a> ·{" "}
+        <a href="https://bonk-os.app">bonk-os.app</a> · <a href="https://docs.bonk-os.app">docs</a>{" "}
+        · <a href="https://packages.bonk-os.app">packages</a> ·{" "}
+        <a href="https://catalog.bonk-os.app">catalog</a> ·{" "}
         <a href="https://github.com/FantasmaGlad/Bonk">GitHub</a> ·{" "}
         <a href={text.other.href} lang={text.other.lang} hrefLang={text.other.lang}>
           {text.other.label}
@@ -113,6 +129,7 @@ function Page({ text, keyFacts }: { text: Text; keyFacts: KeyFacts }) {
           </header>
           <KeySection text={text} keyFacts={keyFacts} />
           <ReportSection text={text} />
+          <ScopeSection text={text} />
           <HistorySection text={text} />
         </main>
         <Footer text={text} />
