@@ -25,3 +25,15 @@ it("loads only the optional copy button", () => {
     expect(scripts).toEqual(['<script src="/copy.js" defer="">']);
   }
 });
+
+it("states the covered versions, the delays and the full policy", () => {
+  const [en, fr] = PAGES.map(({ page }) => renderToStaticMarkup(page));
+  for (const page of [en, fr]) {
+    expect(page).toContain('href="https://docs.bonk-os.app/docs/SECURITY.html"');
+    expect(page).toContain('href="https://catalog.bonk-os.app"');
+  }
+  expect(en).toContain("latest release");
+  expect(en).toContain("within 7 days");
+  expect(fr).toContain("dernière version publiée");
+  expect(fr).toContain("sous 7 jours");
+});

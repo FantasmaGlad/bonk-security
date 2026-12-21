@@ -8,7 +8,7 @@ export const FR: Text = {
   title: "Sécurité de Bonk",
   description:
     "Signaler en privé une faille de Bonk : clé OpenPGP, empreinte et security.txt signé.",
-  lead: "Signalez en privé les failles de Bonk, de ses sites ou de ses dépôts de paquets signés. Chiffrez le rapport avec la clé ci-dessous.",
+  lead: "Signalez en privé les failles de tout dépôt ou service de Bonk. Chiffrez le rapport avec la clé ci-dessous.",
   key: "Clé",
   labels: ["Identité", "Empreinte", "Algorithmes", "Expiration", "Fichiers"],
   report: "Signaler",
@@ -21,6 +21,19 @@ export const FR: Text = {
     </>,
   ],
   file: "rapport.txt",
+  scope: {
+    title: "Périmètre",
+    terms: [
+      [
+        "Couvert",
+        "La dernière version publiée de Bonk, le catalogue signé, les dépôts de paquets et les scripts d'installation, les sites, le tap Homebrew, l'overlay Gentoo, les copies GitLab et les workflows.",
+      ],
+      [
+        "Objectifs",
+        "Accusé de réception sous 7 jours, première analyse sous 30 jours, divulgation avec le correctif sous 90 jours.",
+      ],
+    ],
+  },
   policy: "Politique complète :",
   history: "Historique",
   events: [

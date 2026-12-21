@@ -12,6 +12,7 @@ export type Text = {
   report: string;
   steps: [string, string, ReactNode];
   file: string;
+  scope: { title: string; terms: [string, string][] };
   policy: string;
   history: string;
   events: [string, string][];
