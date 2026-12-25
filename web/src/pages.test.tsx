@@ -58,7 +58,19 @@ it("tells each page its language, its address and the same alternates", () => {
       "x-default",
     ]);
     expect(alternates.map(([, , href]) => href)).toContain(url);
+    expect(alternates.at(-1)?.[2]).toBe(PAGES[0]?.url);
+    expect(markup).toContain(`content="${new URL(url).origin}/share/${code}.png"`);
+    expect(markup).toContain(`"inLanguage":"${tag}"`);
+    expect(dir).toBe(code === "ar" ? "rtl" : "ltr");
     expect(existsSync(`public/share/${code}.png`), code).toBe(true);
     expect(markup.match(/<a href="[^"]*" lang=/g)).toHaveLength(LANGUAGES.length - 1);
+  }
+});
+
+it("gives the same delays in every language", () => {
+  const delays = (markup: string) =>
+    [...markup.matchAll(/<dd>([^<]*\b7\b[^<]*)<\/dd>/g)].map(([, said = ""]) => said.match(/\d+/g));
+  for (const { page } of PAGES) {
+    expect(delays(renderToStaticMarkup(page))).toEqual([["7", "30", "90"]]);
   }
 });
