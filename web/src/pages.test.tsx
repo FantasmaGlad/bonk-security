@@ -1,14 +1,17 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it } from "vitest";
 import { readKey } from "./key";
+import { LANGUAGES } from "./languages";
 import { pages } from "./pages";
 
 const PAGES = pages(readKey(readFileSync("public/security.asc", "utf8")));
 
-it("gives both languages, the key and the commands", () => {
+it("gives every language, the key and the commands", () => {
   const html = PAGES.map(({ page }) => renderToStaticMarkup(page));
-  expect(PAGES.map(({ path }) => path)).toEqual(["index.html", "fr/index.html"]);
+  expect(PAGES.map(({ path }) => path)).toEqual(
+    LANGUAGES.map(({ code }) => (code === "en" ? "index.html" : `${code}/index.html`)),
+  );
   for (const page of html) {
     expect(page).toContain("A782 AC57 321A 862C 2ED8 F0FB 34F1 5332 E2A0 7A30");
     expect(page).toContain("security/advisories/new");
@@ -22,7 +25,10 @@ it("gives both languages, the key and the commands", () => {
 it("loads only the optional copy button", () => {
   for (const { page } of PAGES) {
     const scripts = renderToStaticMarkup(page).match(/<script[^>]*>/g) ?? [];
-    expect(scripts).toEqual(['<script src="/copy.js" defer="">']);
+    expect(scripts).toEqual([
+      '<script src="/copy.js" defer="">',
+      '<script type="application/ld+json">',
+    ]);
   }
 });
 
@@ -36,4 +42,23 @@ it("states the covered versions, the delays and the full policy", () => {
   expect(en).toContain("within 7 days");
   expect(fr).toContain("dernière version publiée");
   expect(fr).toContain("sous 7 jours");
+});
+
+it("tells each page its language, its address and the same alternates", () => {
+  for (const [index, { code, tag, dir }] of LANGUAGES.entries()) {
+    const { page, url } = PAGES[index] ?? { page: null, url: "" };
+    const markup = renderToStaticMarkup(page);
+    expect(markup).toContain(`<html lang="${tag}" dir="${dir}">`);
+    expect(markup).toContain(`<link rel="canonical" href="${url}"/>`);
+    const alternates = [
+      ...markup.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/g),
+    ];
+    expect(alternates.map(([, language]) => language)).toEqual([
+      ...LANGUAGES.map((language) => language.tag),
+      "x-default",
+    ]);
+    expect(alternates.map(([, , href]) => href)).toContain(url);
+    expect(existsSync(`public/share/${code}.png`), code).toBe(true);
+    expect(markup.match(/<a href="[^"]*" lang=/g)).toHaveLength(LANGUAGES.length - 1);
+  }
 });
