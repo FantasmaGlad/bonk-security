@@ -4,7 +4,7 @@ import { robots, sitemap } from "./crawlers";
 import { readKey } from "./key";
 import { pages } from "./pages";
 
-it("names a sitemap that lists both languages", () => {
+it("names a sitemap that lists every language", () => {
   const site = pages(readKey(readFileSync("public/security.asc", "utf8")));
   const xml = sitemap(site.map(({ url }) => url));
   expect(xml).toContain("<loc>https://security.bonk-os.app/</loc>");

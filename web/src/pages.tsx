@@ -1,25 +1,32 @@
 import { Fragment } from "react";
+import { Alternates, LanguageLinks, Preview, Structured } from "./head";
 import type { KeyFacts } from "./key";
-import { MAIL, POLICY, SITE } from "./links";
+import { LANGUAGES, type Language, type LanguageEntry, pathOf, urlOf } from "./languages";
+import { MAIL, POLICY } from "./links";
+import { AR } from "./locales/ar";
 import { EN } from "./locales/en";
+import { ES } from "./locales/es";
 import { FR } from "./locales/fr";
+import { HI } from "./locales/hi";
 import type { Text } from "./locales/text";
+import { ZH } from "./locales/zh";
 
-const urlOf = (text: Text): string => `${SITE}${text.path}`;
+export const TEXTS: Record<Language, Text> = { en: EN, fr: FR, es: ES, zh: ZH, hi: HI, ar: AR };
 
-function Head({ text }: { text: Text }) {
+function Head({ language, text }: { language: LanguageEntry; text: Text }) {
   return (
     <head>
       <meta charSet="utf-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1" />
       <title>{text.title}</title>
       <meta name="description" content={text.description} />
-      <link rel="canonical" href={urlOf(text)} />
-      <link rel="alternate" hrefLang="en" href={`${SITE}/`} />
-      <link rel="alternate" hrefLang="fr" href={`${SITE}/fr/`} />
+      <link rel="canonical" href={urlOf(language.code)} />
+      <Alternates />
+      <Preview language={language} text={text} />
       <link rel="icon" href="/logo.png" />
       <link rel="stylesheet" href="/site.css" />
       <script src="/copy.js" defer />
+      <Structured language={language} text={text} />
     </head>
   );
 }
@@ -31,13 +38,17 @@ function KeySection({ text, keyFacts }: { text: Text; keyFacts: KeyFacts }) {
       <h2>{text.key}</h2>
       <dl>
         <dt>{identity}</dt>
-        <dd>{keyFacts.identity}</dd>
+        <dd>
+          <bdi dir="ltr">{keyFacts.identity}</bdi>
+        </dd>
         <dt>{fingerprint}</dt>
         <dd>
           <code>{keyFacts.fingerprint}</code>
         </dd>
         <dt>{algorithms}</dt>
-        <dd>{keyFacts.algorithms.join(", ")}</dd>
+        <dd>
+          <bdi dir="ltr">{keyFacts.algorithms.join(", ")}</bdi>
+        </dd>
         <dt>{expires}</dt>
         <dd>{keyFacts.expires}</dd>
         <dt>{files}</dt>
@@ -101,26 +112,26 @@ function HistorySection({ text }: { text: Text }) {
   );
 }
 
-function Footer({ text }: { text: Text }) {
+function Footer({ language }: { language: LanguageEntry }) {
   return (
     <footer>
       <p>
         <a href="https://bonk-os.app">bonk-os.app</a> · <a href="https://docs.bonk-os.app">docs</a>{" "}
         · <a href="https://packages.bonk-os.app">packages</a> ·{" "}
         <a href="https://catalog.bonk-os.app">catalog</a> ·{" "}
-        <a href="https://github.com/FantasmaGlad/Bonk">GitHub</a> ·{" "}
-        <a href={text.other.href} lang={text.other.lang} hrefLang={text.other.lang}>
-          {text.other.label}
-        </a>
+        <a href="https://github.com/FantasmaGlad/Bonk">GitHub</a>
+        <LanguageLinks current={language} />
       </p>
     </footer>
   );
 }
 
-function Page({ text, keyFacts }: { text: Text; keyFacts: KeyFacts }) {
+type PageProps = { language: LanguageEntry; text: Text; keyFacts: KeyFacts };
+
+function Page({ language, text, keyFacts }: PageProps) {
   return (
-    <html lang={text.lang}>
-      <Head text={text} />
+    <html lang={language.tag} dir={language.dir}>
+      <Head language={language} text={text} />
       <body data-copy={text.copy[0]} data-copied={text.copy[1]}>
         <main>
           <header>
@@ -132,15 +143,15 @@ function Page({ text, keyFacts }: { text: Text; keyFacts: KeyFacts }) {
           <ScopeSection text={text} />
           <HistorySection text={text} />
         </main>
-        <Footer text={text} />
+        <Footer language={language} />
       </body>
     </html>
   );
 }
 
 export const pages = (keyFacts: KeyFacts) =>
-  [EN, FR].map((text) => ({
-    path: `${text.path.slice(1)}index.html`,
-    url: urlOf(text),
-    page: <Page text={text} keyFacts={keyFacts} />,
+  LANGUAGES.map((language) => ({
+    path: `${pathOf(language.code).slice(1)}index.html`,
+    url: urlOf(language.code),
+    page: <Page language={language} text={TEXTS[language.code]} keyFacts={keyFacts} />,
   }));

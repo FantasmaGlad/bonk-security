@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
+import type { Language } from "../languages";
 
 export type Text = {
-  lang: "en" | "fr";
+  lang: Language;
   copy: [string, string];
-  path: string;
   title: string;
   description: string;
   lead: string;
@@ -16,5 +16,4 @@ export type Text = {
   policy: string;
   history: string;
   events: [string, string][];
-  other: { href: string; lang: string; label: string };
 };

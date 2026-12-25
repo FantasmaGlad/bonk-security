@@ -56,3 +56,4 @@ footer p { margin: 0; }
   dl { grid-template-columns: 1fr; }
   dt { margin-top: 0.5em; }
 }
+[dir="rtl"] :is(pre, code) { direction: ltr; unicode-bidi: isolate; }

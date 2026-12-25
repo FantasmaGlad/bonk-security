@@ -4,7 +4,6 @@ import type { Text } from "./text";
 export const EN: Text = {
   lang: "en",
   copy: ["Copy", "Copied"],
-  path: "/",
   title: "Bonk security",
   description:
     "Report a Bonk vulnerability privately: OpenPGP key, fingerprint and signed security.txt.",
@@ -40,5 +39,4 @@ export const EN: Text = {
     ["2026-11-01", "Site put into service."],
     ["2026-10-31", "Current key put into service."],
   ],
-  other: { href: "/fr/", lang: "fr", label: "Français" },
 };
