@@ -119,6 +119,7 @@ function Footer({ language }: { language: LanguageEntry }) {
         <a href="https://bonk-os.app">bonk-os.app</a> · <a href="https://docs.bonk-os.app">docs</a>{" "}
         · <a href="https://packages.bonk-os.app">packages</a> ·{" "}
         <a href="https://catalog.bonk-os.app">catalog</a> ·{" "}
+        <a href="https://discord.bonk-os.app">discord</a> ·{" "}
         <a href="https://github.com/FantasmaGlad/Bonk">GitHub</a>
         <LanguageLinks current={language} />
       </p>
