@@ -34,7 +34,7 @@ The signed [`security.txt`](https://bonk-os.app/.well-known/security.txt) (RFC 9
 
 ## License
 
-View-only, all rights reserved: [LICENSE](LICENSE).
+MIT: [LICENSE](LICENSE). The logos in `docs/icons/` belong to their owners.
 
 Report a vulnerability as described in [SECURITY.md](docs/SECURITY.md). Contributions: [CONTRIBUTING.md](docs/CONTRIBUTING.md). Conduct: [CODE_OF_CONDUCT.md](docs/CODE_OF_CONDUCT.md).
 
