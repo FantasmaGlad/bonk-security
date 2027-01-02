@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 FantasmaGlad
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { robots, sitemap } from "./crawlers";

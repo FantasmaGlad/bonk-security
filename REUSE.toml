@@ -1,0 +1,26 @@
+version = 1
+
+[[annotations]]
+path = "docs/icons/*.svg"
+SPDX-FileCopyrightText = "The owner of each file"
+SPDX-License-Identifier = "LicenseRef-Others"
+
+[[annotations]]
+path = [
+    ".github/pip/*.txt",
+    ".gitignore",
+    "README.md",
+    "docs/*.md",
+    "docs/icons/*.png",
+    "web/*.json",
+    "web/.gitignore",
+    "web/pnpm-lock.yaml",
+    "web/public/.nojekyll",
+    "web/public/.well-known/**",
+    "web/public/CNAME",
+    "web/public/logo.png",
+    "web/public/security.asc",
+    "web/public/share/*.png",
+]
+SPDX-FileCopyrightText = "2026 FantasmaGlad"
+SPDX-License-Identifier = "MIT"

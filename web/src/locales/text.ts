@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 FantasmaGlad
 import type { ReactNode } from "react";
 import type { Language } from "../languages";
 

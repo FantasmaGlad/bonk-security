@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 name: site
 
 on:
@@ -18,6 +20,22 @@ defaults:
     shell: bash
 
 jobs:
+  licensing:
+    name: license of each file (REUSE)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install reuse
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reuse"
+          "$RUNNER_TEMP/reuse/bin/pip" install --quiet --require-hashes -r .github/pip/reuse.txt
+      - name: Check the repository against the REUSE specification
+        run: '"$RUNNER_TEMP/reuse/bin/reuse" lint'
+
   check:
     name: check
     runs-on: ubuntu-24.04
@@ -88,7 +106,7 @@ jobs:
 
   result:
     name: site result
-    needs: [check]
+    needs: [licensing, check]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
