@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# SPDX-FileCopyrightText: 2026 FantasmaGlad
 name: Site problem
 description: A page of security.bonk-os.app is wrong, broken or unclear. Never a vulnerability.
 labels: [bug]

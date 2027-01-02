@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 FantasmaGlad
 import { Fragment } from "react";
 import { Alternates, LanguageLinks, Preview, Structured } from "./head";
 import type { KeyFacts } from "./key";
